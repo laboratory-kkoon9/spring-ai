@@ -1,8 +1,16 @@
 spring:
   ai:
+    model:
+      chat: ollama
     openai:
       chat:
         options:
           model: openai/gpt-4.1-nano
         base-url: https://models.github.ai/inference
         completions-path: /v1/chat/completions
+    ollama:
+      chat:
+        options:
+          model: hf.co/rippertnt/HyperCLOVAX-SEED-Text-Instruct-1.5B-Q4_K_M-GGUF
+      init:
+        pull-model-strategy: when_missing
