@@ -1,0 +1,8 @@
+spring:
+  ai:
+    openai:
+      chat:
+        options:
+          model: openai/gpt-4.1-nano
+        base-url: https://models.github.ai/inference
+        completions-path: /v1/chat/completions
