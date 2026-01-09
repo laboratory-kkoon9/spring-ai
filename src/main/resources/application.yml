@@ -7,15 +7,15 @@ spring:
     model:
       chat: ollama
       embedding: ollama
-    openai:
-      chat:
-        options:
-          model: openai/gpt-4.1-nano
-        base-url: https://models.github.ai/inference
-        completions-path: /v1/chat/completions
-      embedding:
-        options:
-          model:   bge-m3
+#    openai:
+#      chat:
+#        options:
+#          model: openai/gpt-4.1-nano
+#        base-url: https://models.github.ai/inference
+#        completions-path: /v1/chat/completions
+#      embedding:
+#        options:
+#          model: bge-m3
     ollama:
       chat:
         options:
@@ -32,6 +32,6 @@ logging:
 
 app:
   rag:
-    documents-location-pattern: classpath:economy.pdf
+    documents-location-pattern: classpath:wedding.pdf
   cli:
     enabled: true
