@@ -1,8 +1,37 @@
 spring:
+  application:
+    name: spring-ai-laboratory-kkoon9
+  messages:
+    encoding: UTF-8
   ai:
+    model:
+      chat: ollama
+      embedding: ollama
     openai:
       chat:
         options:
           model: openai/gpt-4.1-nano
         base-url: https://models.github.ai/inference
         completions-path: /v1/chat/completions
+      embedding:
+        options:
+          model:   bge-m3
+    ollama:
+      chat:
+        options:
+          model: hf.co/rippertnt/HyperCLOVAX-SEED-Text-Instruct-1.5B-Q4_K_M-GGUF
+      init:
+        pull-model-strategy: when_missing
+
+logging:
+  level.org.springframework.ai.chat.client.advisor: DEBUG
+  file:
+    path: log
+    name: log/${spring.application.name}.log
+
+
+app:
+  rag:
+    documents-location-pattern: classpath:economy.pdf
+  cli:
+    enabled: true

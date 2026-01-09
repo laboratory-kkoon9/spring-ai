@@ -29,8 +29,8 @@ dependencies {
 	// swagger
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9")
 
-    // ollama
-	//implementation("org.springframework.ai:spring-ai-starter-model-ollama")
+	//ollama
+	implementation("org.springframework.ai:spring-ai-starter-model-ollama")
 
     // openai
 	implementation("org.springframework.ai:spring-ai-starter-model-openai")
@@ -38,6 +38,10 @@ dependencies {
 	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
+	// rac
+	implementation("org.springframework.ai:spring-ai-advisors-vector-store:1.1.2")
+	implementation("org.springframework.ai:spring-ai-tika-document-reader:1.1.2")
+	implementation("org.springframework.ai:spring-ai-rag:1.1.2")
 
 }
 
