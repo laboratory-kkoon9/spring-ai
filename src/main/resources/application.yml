@@ -5,33 +5,34 @@ spring:
     encoding: UTF-8
   ai:
     model:
-      chat: ollama
-      embedding: ollama
-#    openai:
-#      chat:
-#        options:
-#          model: openai/gpt-4.1-nano
-#        base-url: https://models.github.ai/inference
-#        completions-path: /v1/chat/completions
-#      embedding:
-#        options:
-#          model: bge-m3
+      chat: openai
+    openai:
+      chat:
+        options:
+          model: openai/gpt-4.1-nano
+        base-url: https://models.github.ai/inference
+        completions-path: /v1/chat/completions
     ollama:
       chat:
         options:
-          model: hf.co/rippertnt/HyperCLOVAX-SEED-Text-Instruct-1.5B-Q4_K_M-GGUF
+          model: mistral  # Structured Output, Tool Calling 사용시 mistral (7B q4 기본 모델로 약 7GB 메모리 필요) 사용
       init:
         pull-model-strategy: when_missing
 
 logging:
-  level.org.springframework.ai.chat.client.advisor: DEBUG
-  file:
-    path: log
-    name: log/${spring.application.name}.log
-
+  level:
+    org:
+      springframework:
+        ai:
+          chat:
+            client:
+              advisor: DEBUG  # SimpleLoggerAdvisor 등의 Advisor에서 DEBUG 로그 출력
+          tool: DEBUG  # Tool 사용 과련 DEBUG 로그 출력
 
 app:
   rag:
     documents-location-pattern: classpath:wedding.pdf
   cli:
     enabled: true
+  chat:
+    default-system-prompt: 한국어를 사용하는 tool 지원 AI 입니다.  # 기본 system prompt
